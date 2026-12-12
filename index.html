@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Psycho Conway — Game of Life</title>
-    <script type="module" crossorigin src="./assets/index-CmZIc3PZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DjdXisM5.css">
+    <script type="module" crossorigin src="./assets/index-CrLe070j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C4H4tg0c.css">
   </head>
   <body>
     <canvas id="stage" aria-label="Simulación del Juego de la Vida"></canvas>
@@ -34,6 +34,13 @@
         <span>Persistencia <output id="persistence-out">80</output> gen</span>
         <input id="persistence" type="range" min="5" max="250" step="5" value="80" />
       </label>
+      <div class="row">
+        <button id="sound" aria-pressed="true" title="Activar o silenciar la música">♪ Sonido: sí</button>
+        <label class="field compact">
+          <span>Volumen <output id="volume-out">60</output></span>
+          <input id="volume" type="range" min="0" max="100" value="60" aria-label="Volumen" />
+        </label>
+      </div>
       <label class="field">
         <span>Herramienta</span>
         <select id="tool">
@@ -51,7 +58,7 @@
         <div><dt>Población</dt><dd id="pop">0</dd></div>
         <div><dt>FPS</dt><dd id="fps">0</dd></div>
       </dl>
-      <p class="hint">Arrastra para dibujar · clic derecho borra · rueda o pellizco para zoom · dos dedos o botón central para mover · Espacio / N / R / C / + / − / 0</p>
+      <p class="hint">Arrastra para dibujar · clic derecho borra · rueda o pellizco para zoom · dos dedos o botón central para mover · Espacio / N / R / C / + / − / 0 · el sonido empieza con tu primer toque</p>
     </aside>
 
     <div class="zoom" role="group" aria-label="Zoom">
