@@ -2,11 +2,10 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Psycho Conway — Game of Life</title>
-    <meta name="claude:search" content="Interactive simulation of Conway's Game of Life with a psychedelic, futuristic look. Cells glow in neon colors that change with age, leave fading trails, and flicker with chromatic aberration and CRT scanlines. You can play, pause, step, change speed, draw cells, or drop classic patterns like gliders and the Gosper glider gun." />
-    <script type="module" crossorigin src="./assets/index-ll1xmMOU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BuzUsd5B.css">
+    <script type="module" crossorigin src="./assets/index-CmZIc3PZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DjdXisM5.css">
   </head>
   <body>
     <canvas id="stage" aria-label="Simulación del Juego de la Vida"></canvas>
@@ -16,7 +15,9 @@
       <p>// psicodélico — la vida no pidió permiso</p>
     </header>
 
-    <aside class="panel" aria-label="Controles">
+    <button id="panel-toggle" class="panel-toggle" aria-controls="panel" aria-expanded="true">✕ Cerrar</button>
+
+    <aside id="panel" class="panel" aria-label="Controles">
       <div class="row">
         <button id="play" class="primary" title="Espacio">▶ Iniciar</button>
         <button id="step" title="N">Paso</button>
@@ -30,10 +31,15 @@
         <input id="speed" type="range" min="1" max="60" value="20" />
       </label>
       <label class="field">
+        <span>Persistencia <output id="persistence-out">80</output> gen</span>
+        <input id="persistence" type="range" min="5" max="250" step="5" value="80" />
+      </label>
+      <label class="field">
         <span>Herramienta</span>
         <select id="tool">
           <option value="draw">Dibujar células</option>
           <option value="erase">Borrar células</option>
+          <option value="pan">Mover (arrastrar)</option>
           <option value="glider">Patrón: Planeador</option>
           <option value="gosperGliderGun">Patrón: Cañón de Gosper</option>
           <option value="pulsar">Patrón: Púlsar</option>
@@ -45,8 +51,15 @@
         <div><dt>Población</dt><dd id="pop">0</dd></div>
         <div><dt>FPS</dt><dd id="fps">0</dd></div>
       </dl>
-      <p class="hint">Clic y arrastra para dibujar · clic derecho borra · Espacio / N / R / C</p>
+      <p class="hint">Arrastra para dibujar · clic derecho borra · rueda o pellizco para zoom · dos dedos o botón central para mover · Espacio / N / R / C / + / − / 0</p>
     </aside>
+
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button id="zoom-in" title="Acercar (+)" aria-label="Acercar">+</button>
+      <output id="zoom-level" aria-live="polite">1.0×</output>
+      <button id="zoom-out" title="Alejar (−)" aria-label="Alejar">−</button>
+      <button id="zoom-reset" title="Restablecer zoom (0)" aria-label="Restablecer zoom">⟲</button>
+    </div>
 
     <div id="fatal" class="fatal" hidden></div>
   </body>
