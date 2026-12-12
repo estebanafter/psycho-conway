@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Psycho Conway — Game of Life</title>
-    <script type="module" crossorigin src="./assets/index-CrLe070j.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C4H4tg0c.css">
+    <script type="module" crossorigin src="./assets/index-QvzJXCy_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-5zQaKOHF.css">
   </head>
   <body>
     <canvas id="stage" aria-label="Simulación del Juego de la Vida"></canvas>
@@ -30,17 +30,58 @@
         <span>Velocidad <output id="speed-out">20</output> gen/s</span>
         <input id="speed" type="range" min="1" max="60" value="20" />
       </label>
-      <label class="field">
-        <span>Persistencia <output id="persistence-out">80</output> gen</span>
-        <input id="persistence" type="range" min="5" max="250" step="5" value="80" />
-      </label>
-      <div class="row">
-        <button id="sound" aria-pressed="true" title="Activar o silenciar la música">♪ Sonido: sí</button>
-        <label class="field compact">
-          <span>Volumen <output id="volume-out">60</output></span>
-          <input id="volume" type="range" min="0" max="100" value="60" aria-label="Volumen" />
-        </label>
-      </div>
+      <button id="shuffle" title="A — elige al azar instrumento, armonía y paleta">🎲 Estilo aleatorio</button>
+      <details class="section" open>
+        <summary>Sonido</summary>
+        <div class="section-body">
+          <div class="row">
+            <button id="sound" aria-pressed="true" title="Activar o silenciar la música">♪ Sonido: sí</button>
+            <label class="field compact">
+              <span>Volumen <output id="volume-out">60</output></span>
+              <input id="volume" type="range" min="0" max="100" value="60" aria-label="Volumen" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Instrumento</span>
+            <select id="instrument"></select>
+          </label>
+          <label class="field">
+            <span>Progresión</span>
+            <select id="progression"></select>
+          </label>
+          <div class="row">
+            <label class="field">
+              <span>Escala</span>
+              <select id="scale"></select>
+            </label>
+            <label class="field">
+              <span>Tonalidad</span>
+              <select id="key"></select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Forma de tocar</span>
+            <select id="play-style"></select>
+          </label>
+          <label class="field">
+            <span>Tempo del acorde <output id="chord-tempo-out">16</output> pulsos</span>
+            <input id="chord-tempo" type="range" min="4" max="32" step="4" value="16" />
+          </label>
+        </div>
+      </details>
+      <details class="section" open>
+        <summary>Visual</summary>
+        <div class="section-body">
+          <label class="field">
+            <span>Paleta</span>
+            <select id="palette"></select>
+          </label>
+          <label class="field">
+            <span>Persistencia <output id="persistence-out">80</output> gen</span>
+            <input id="persistence" type="range" min="5" max="250" step="5" value="80" />
+          </label>
+        </div>
+      </details>
       <label class="field">
         <span>Herramienta</span>
         <select id="tool">
@@ -58,7 +99,7 @@
         <div><dt>Población</dt><dd id="pop">0</dd></div>
         <div><dt>FPS</dt><dd id="fps">0</dd></div>
       </dl>
-      <p class="hint">Arrastra para dibujar · clic derecho borra · rueda o pellizco para zoom · dos dedos o botón central para mover · Espacio / N / R / C / + / − / 0 · el sonido empieza con tu primer toque</p>
+      <p class="hint">Arrastra para dibujar · clic derecho borra · rueda o pellizco para zoom · dos dedos o botón central para mover · Espacio / N / R / C / A / + / − / 0 · el sonido empieza con tu primer toque</p>
     </aside>
 
     <div class="zoom" role="group" aria-label="Zoom">
@@ -68,6 +109,7 @@
       <button id="zoom-reset" title="Restablecer zoom (0)" aria-label="Restablecer zoom">⟲</button>
     </div>
 
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
     <div id="fatal" class="fatal" hidden></div>
   </body>
 </html>
